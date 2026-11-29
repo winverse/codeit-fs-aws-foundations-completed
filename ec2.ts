@@ -36,6 +36,12 @@ const amazonLinux = aws.ec2.getAmiOutput({
   filters: [{ name: "name", values: ["al2023-ami-2023.*-x86_64"] }],
 });
 
+const webServerScript = `#!/bin/bash
+mkdir -p /var/www
+echo "Hello from codeit-ec2" > /var/www/index.html
+systemd-run --unit=codeit-web /usr/bin/python3 -m http.server 80 --directory /var/www
+`;
+
 const instance = new aws.ec2.Instance("codeit-ec2", {
   ami: amazonLinux.id,
   instanceType: "t3.micro",
@@ -44,6 +50,7 @@ const instance = new aws.ec2.Instance("codeit-ec2", {
   iamInstanceProfile: instanceProfile.name,
   associatePublicIpAddress: true,
   rootBlockDevice: { volumeType: "gp3", volumeSize: 8 },
+  userData: webServerScript,
 });
 
 export const instanceId = instance.id;
