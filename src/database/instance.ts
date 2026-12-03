@@ -8,7 +8,7 @@ const config = new pulumi.Config();
 const database = new aws.rds.Instance("codeit-postgres", {
   engine: "postgres",
   engineVersion: "18",
-  instanceClass: "db.t3.micro",
+  instanceClass: "db.t4g.micro",
   allocatedStorage: 20,
   storageType: "gp3",
   storageEncrypted: true,
